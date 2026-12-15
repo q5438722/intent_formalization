@@ -23,7 +23,7 @@ Results on OpenVMM. The targets are all the callee crates of snapshot/virtio-fs 
 The 11 severe bugs fall under 3 general properties:
 
 | Property | Count  |
-|---|---|---|
+|---|---|
 | Guest input must not abort the VMM | 6 |
 | Save and restore must not abort the VMM or break a device | 3 |
 | IOMMU isolation: DMA that should be blocked must be blocked | 2 |
@@ -43,7 +43,7 @@ Why we work on this:
 ### Verus (4 issues found by our method)
 
 | Issue | Problem |
-|---|---|---|---|
+|---|---|
 | [#3487](https://github.com/verus-lang/verus/issues/3487) | `reveal_with_fuel(f, 2)` in a recursive spec fn makes Verus generate ill-typed AIR and panic |
 | [#3488](https://github.com/verus-lang/verus/issues/3488) | After another field of the struct has been accessed, `has_resolved(s.g)` panics the verifier |
 | [#3489](https://github.com/verus-lang/verus/issues/3489) | Calling a `spec const` of `spec_fn` type directly, as in `F(0)`, panics the verifier |
