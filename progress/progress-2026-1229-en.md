@@ -80,6 +80,7 @@ This bug was found in both snapshot Opus and snapshot Neon, but its revert is ca
 - **The bug**:
   - After a restore there is an input gate that blocks external input during recovery; `gate_deadline` is its timeout.
   - After the guest acknowledges the restore, `SnapshotRestore::restore_acknowledged` forgets to clear `gate_deadline`.
+  - Opus updates the top-level spec after fixing this bug.
 - **The original views of Opus and Neon**: in the provided spec, `SnapshotRestoreView` has no `gate_deadline`.
 - **After seeing the bug, Opus added it to the view**: `gate_armed` (i.e., `gate_deadline is Some`) and `input_gated`, and then added the corresponding check to wf.
 - **Neon saw the bug but did not change the spec**: its inv is always true and never mentions `gate_deadline`.
