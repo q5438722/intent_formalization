@@ -35,14 +35,14 @@ The rows from "Caught on revert; the catching spec existed before the bug" onwar
 Notes:
 
 1. **Caught · spec after fix · not mentioned (23 bugs)**:
-   - When the spec was written, the fix had already been merged, so what was verified was the fixed code.
+   - When the spec was written, the fix had already been merged, so the proof agent directly works on the fixed code.
    - The logs for writing the spec do not mention the bug, its witness, or its regression test.
 2. **Not caught · mentioned (48 bugs)**:
-   - For 25, the spec did not change at all; the logs merely mention these bugs.
-   - For the other 23, the spec did change, but the change itself cannot rule out the revert, for example moving it into the TCB, or strengthening only the natural-language spec (8 bugs).
+   - For 33, the spec did not change at all; the logs merely mention these bugs.
+   - For the other 15, the spec did change, but the change itself cannot rule out the revert, for example moving it into a new TCB.
 3. **Not caught · not mentioned (98 bugs)**, in two cases:
    - the bug is out of scope, or in the TCB;
-   - the corresponding property is not mentioned in the spec and is unrelated to the top-level spec.
+   - the corresponding property is unrelated to the top-level spec.
 
 ## 2. Case A: the PIT's restore accepts a control word with no read/write mode (perhaps view overdesign)
 
