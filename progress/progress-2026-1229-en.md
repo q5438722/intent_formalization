@@ -4,7 +4,7 @@
 
 - The 6 OpenVMM Paver runs have 294 bugs in total. Reverting a bug's fix and re-running verification catches 129 of them. Of the 245 bugs found by testing (classified by the discovery method in each bug record), 99 are caught.
 - Of these 99, 5 are caught by a spec that existed before the bug was found, and 17 by Verus's built-in checks (e.g., overflow/underflow). The remaining 77 all rely on specs written or changed after the bug.
-- For 54 of these 77, the logs of the later spec writing or changes explicitly mention the bug's ID (called "named" below). Another 48 bugs are named, but their reverts are not caught.
+- For 54 of these 77, the logs of the later spec writing or changes explicitly mention the bug's ID (called "mentioned" below). Another 48 bugs are mentioned, but their reverts are not caught.
 
 ## 1. Main table: all 294 bugs, of which 245 were found by testing
 
@@ -15,14 +15,14 @@
 | 　Of which caught on revert | 99 |
 | Caught on revert; the catching spec existed before the bug | 5 |
 | Caught on revert by Verus's built-in checks | 17 |
-| **Caught on revert; spec written after the bug fix; a later spec names this bug** | **54** |
-| Caught on revert; spec written after the bug fix; not named | 23 |
-| Not caught on revert, but a later spec names it | 48 |
-| Not caught on revert, not named | 98 |
+| **Caught on revert; spec written after the bug fix; a later spec mentions this bug** | **54** |
+| Caught on revert; spec written after the bug fix; not mentioned | 23 |
+| Not caught on revert, but a later spec mentions it | 48 |
+| Not caught on revert, not mentioned | 98 |
 
 The rows from "Caught on revert; the catching spec existed before the bug" onward count only the 245 bugs found by testing.
 
-| Run | All bugs | Testing | Testing, caught | Caught · pre-existing | Caught · built-in | Caught · spec after fix · named | Caught · spec after fix · not named | Not caught · named | Not caught · not named |
+| Run | All bugs | Testing | Testing, caught | Caught · pre-existing | Caught · built-in | Caught · spec after fix · mentioned | Caught · spec after fix · not mentioned | Not caught · mentioned | Not caught · not mentioned |
 |---|---|---|---|---|---|---|---|---|---|
 | virtio-fs Opus | 27 | 25 | 7 | 0 | 2 | 3 | 2 | 5 | 13 |
 | virtio-fs Neon | 28 | 26 | 10 | 1 | 3 | 3 | 3 | 0 | 16 |
@@ -34,19 +34,19 @@ The rows from "Caught on revert; the catching spec existed before the bug" onwar
 
 Notes:
 
-1. **Caught · spec after fix · not named (23 bugs)**:
+1. **Caught · spec after fix · not mentioned (23 bugs)**:
    - When the spec was written, the fix had already been merged, so what was verified was the fixed code.
    - The logs for writing the spec do not mention the bug, its witness, or its regression test.
-2. **Not caught · named (48 bugs)**:
+2. **Not caught · mentioned (48 bugs)**:
    - For 25, the spec did not change at all; the logs merely mention these bugs.
    - For the other 23, the spec did change, but the change itself cannot rule out the revert, for example moving it into the TCB, or strengthening only the natural-language spec (8 bugs).
-3. **Not caught · not named (98 bugs)**, in two cases:
+3. **Not caught · not mentioned (98 bugs)**, in two cases:
    - the bug is out of scope, or in the TCB;
    - the corresponding property is not mentioned in the spec and is unrelated to the top-level spec.
 
 ## 2. Case A: the PIT's restore accepts a control word with no read/write mode (perhaps view overdesign)
 
-This bug was caught in both snapshot Opus and snapshot Neon; both belong to the 54 "caught · spec after fix · named" bugs in the main table.
+This bug was caught in both snapshot Opus and snapshot Neon; both belong to the 54 "caught · spec after fix · mentioned" bugs in the main table.
 
 - **The bug**:
   - Each counter's control word has a 2-bit read/write mode `rw`, whose legal values are 1–3.
